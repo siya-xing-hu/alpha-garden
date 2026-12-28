@@ -1,0 +1,25 @@
+services:
+  alpha-garden:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: alpha-garden
+    image: alpha-garden
+    # 默认运行 demo；可通过以下方式覆盖：
+    # docker-compose run alpha-garden pytest
+    command: python examples/demo_ma_crossover.py
+    volumes:
+      - ./data:/app/data
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: alpha-garden-frontend
+    image: alpha-garden
+    command: streamlit run frontend/streamlit_app.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./frontend:/app/frontend
+      - ./alpha_garden:/app/alpha_garden

@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# alpha-garden local AI config (may contain API keys)
+.alpha_garden/
